@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\TaskController;
 
 //home page
 Route::get('/', function () {
@@ -17,7 +18,8 @@ Route::middleware('guest') -> group(function(){
     Route::post('register', [RegisterController::class, 'register']);
 
     //Login routes
-    Route::get('/login', [LoginController::class, 'showLoginForm']);
+    Route::get('/login', [LoginController::class, 'showLoginForm'])
+        ->name('login');
 
     Route::post('/login', [LoginController::class, 'login']);
 });
@@ -27,6 +29,5 @@ Route::post('/logout', [LoginController::class, 'logout'])
     -> middleware('auth');
 
 //remporary protected route for testing login
-Route::get('/tasks', function(){
-    return view('tasks.index');
-}) -> middleware('auth');
+Route::get('/tasks', [TaskController::class, 'index'])
+    ->middleware('auth');
