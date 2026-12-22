@@ -12,4 +12,28 @@ class TaskController extends Controller
 
         return view('tasks.index', compact('tasks'));
     }
+
+    //show the add task form
+    public function create(){
+        return view('tasks.create');
+    }
+
+    //save a new task
+    public function store(Request $request){
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'type' => 'required|in:task,reminder',
+            'category' => 'nullable|string|max:255',
+            'due_date' => 'required|date',
+            'due_time' => 'nullable',
+            'priority' => 'required|in:low,medium,high',
+        ]);
+
+        auth()->user()->tasks()->create($validated);
+        
+        return redirect('/tasks')->with('success', 'Task added successfully!');
+
+       
+    }
 }

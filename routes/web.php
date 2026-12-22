@@ -31,3 +31,9 @@ Route::post('/logout', [LoginController::class, 'logout'])
 //remporary protected route for testing login
 Route::get('/tasks', [TaskController::class, 'index'])
     ->middleware('auth');
+
+Route::get('/tasks/create', [TaskController::class, 'create'])
+    ->middleware('auth');
+
+Route::post('/tasks', [TaskController::class, 'store'])
+    ->middleware('auth');
