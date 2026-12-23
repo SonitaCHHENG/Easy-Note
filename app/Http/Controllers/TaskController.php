@@ -36,4 +36,30 @@ class TaskController extends Controller
 
        
     }
+
+    //show the edit task form
+    public function edit($id){
+        $task = auth()->user()->tasks()->findOrFail($id);
+
+        return view('tasks.edit', compact('task'));
+    }
+
+    //update an existing task
+    public function update(Request $request, $id){
+        $task = auth()->user()->tasks()->findOrFail($id);
+
+        $validated = $request->validate([
+            'title'=> 'required|string|max:255',
+            'description' => 'nullable|string',
+            'type' => 'required|in:task,reminder',
+            'category' => 'nullable|string|max:255',
+            'due_date' => 'required|date',
+            'due_time' => 'nullable',
+            'priority' => 'required|in:low,medium,high',
+        ]);
+
+        $task->update($validated);
+
+        return redirect('/tasks')->with('success', 'Task updated successfully!');
+    }
 }

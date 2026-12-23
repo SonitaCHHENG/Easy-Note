@@ -30,13 +30,15 @@
         @foreach ($tasks as $task)
             <div>
                 <h3>{{ $task->title}}</h3>
-                
                 <p>{{$task->description}}</p>
                 <p>Due Date: {{ $task->due_date}}</p>
                 <p>Priority: {{$task->priority}}</p>
                 <p>Status: {{$task->status}}</p>
+
+                <a href="/tasks/{{$task->id}}/edit">Edit</a>
             </div>
             <hr>
+
         @endforeach
     @endif
 

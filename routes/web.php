@@ -37,3 +37,9 @@ Route::get('/tasks/create', [TaskController::class, 'create'])
 
 Route::post('/tasks', [TaskController::class, 'store'])
     ->middleware('auth');
+
+Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])
+    ->middleware('auth');
+
+Route::put('/tasks/{task}', [TaskController::class, 'update'])
+    ->middleware('auth');
