@@ -62,4 +62,29 @@ class TaskController extends Controller
 
         return redirect('/tasks')->with('success', 'Task updated successfully!');
     }
+
+    //delete
+    public function destroy($id){
+        $task = auth()->user()->tasks()->findOrFail($id);
+
+        $task->delete();
+
+        return redirect('/tasks')->with('success', 'Task deleted succeessfully!');
+    }
+
+    //change task status
+    public function toggleStatus($id){
+        $task = auth()->user()->tasks->findOrFail($id);
+
+        if($task->status == 'pending'){
+            $task->status = 'completed';
+        } else {
+            $task->status = 'pending';
+        }
+
+        $task->save();
+
+        return redirect('/tasks')->with('success', 'Task status updated');
+
+    }
 }

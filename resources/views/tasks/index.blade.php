@@ -35,7 +35,28 @@
                 <p>Priority: {{$task->priority}}</p>
                 <p>Status: {{$task->status}}</p>
 
+                <form action = "/tasks/{{$task->id}}/status" method="POST">
+                    @csrf
+                    @method('PATCH')
+
+                    <button>
+                        @if($task->status == 'pending')
+                            Mark as Completed
+                        @else
+                            Mark as Pending
+                        @endif
+                    </button>
+
+                </form> 
+
                 <a href="/tasks/{{$task->id}}/edit">Edit</a>
+
+                <form action="/tasks/{{$task->id}}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Delete</button>
+                </form>
+
             </div>
             <hr>
 
