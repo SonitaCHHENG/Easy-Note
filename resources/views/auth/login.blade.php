@@ -1,51 +1,40 @@
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Easy Note</title>
+    <title>Login - Easy Note</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    
-    <h1>Easy Note</h1>
-    <h2>Create an Account</h2>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
 
-    <form action="/register" method="Post">
-        @csrf 
+    <div class="bg-white p-8 rounded-xl shadow-sm w-full max-w-md">
+        <h1 class="text-3xl font-bold text-center mb-2">Easy Note</h1>
+        <h2 class="text-gray-500 text-center mb-6">Welcome Back</h2>
 
-        <div>
-            <label>Name</label>
-            <input type="text" name="name" value="{{old ('name')}}" required>
+        <form action="/login" method="POST">
+            @csrf
 
-            @error('name')
-                <p>{{ $message}}</p>
-            @enderror
-        </div>
+            <label class="block mb-2">Email</label>
+            <input type="email" name="email" required
+                class="w-full border rounded-lg px-3 py-2 mb-4">
 
-        <div>
-            <label>Email</label>
-            <input type="email" name="email" value="{{old('email')}}" required>
-            @error('email')
-                <p>{{$message}}</p>
-            @enderror
-        </div>
+            <label class="block mb-2">Password</label>
+            <input type="password" name="password" required
+                class="w-full border rounded-lg px-3 py-2 mb-5">
 
-        <div>
-            <label>Password</label>
-            <input type="password" name = "password" required>
-        </div>
+            <button type="submit"
+                class="w-full bg-blue-600 text-white py-2 rounded-lg">
+                Login
+            </button>
+        </form>
 
-        <div>
-            <label>Confirm Password</label>
-            <input type="password" name="password_confirmation" required>
-        </div>
+        <p class="text-center text-sm mt-5">
+            Don't have an account?
+            <a href="/register" class="text-blue-600">Register here</a>
+        </p>
+    </div>
 
-        <button type = "subit"> Register </button>
-
-    </form>
-
-    <p>
-        Already have an account?
-        <a href="/login"> Login here</a>
-    </p>
 </body>
 </html>

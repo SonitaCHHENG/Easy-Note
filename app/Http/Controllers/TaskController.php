@@ -7,10 +7,51 @@ use Illuminate\Http\Request;
 class TaskController extends Controller
 {
     //
-    public function index(){
-        $tasks = auth()->user()->tasks;
+    public function index(Request $request){
+        $query = auth()->user()->tasks();
 
-        return view('tasks.index', compact('tasks'));
+        $filter = $request->query('filter', 'all');
+
+        if($filter == 'today'){
+            $query->whereDate('due_date', today());
+        }
+        elseif($filter =='week'){
+            $query->whereBetween('due_date', [
+                now()->startOfWeek(),
+                now()->endOfWeek()
+            ]);
+        }
+        elseif($filter == 'month'){
+            $query->whereMonth('due_date', now()->month)
+                  ->whereYear('due_date', now()->year);
+        }
+        elseif($filter == 'overdue'){
+            $query->whereDate('due_date', '<', today())
+                  ->where('status', 'pending');  
+        }  
+        //search tasks by little
+        if ($request->has('search') && $request->search != ''){
+            $query->where('title', 'like', '%' .$request->search . '%');
+        }
+        //filter by category
+        if($request->category != ''){
+            $query->where('category', $request->category);
+        }
+
+        //filter by priority
+        if ($request->priority != ''){
+            $query->where('priority', $request->priority);
+        }
+        //filter by status 
+        if ($request->status != '') {
+            $query->where('status', $request->status);
+        }
+
+        
+        $tasks = $query->orderBy('due_date')->get();
+
+        return view('tasks.index', compact('tasks', 'filter'));
+
     }
 
     //show the add task form
